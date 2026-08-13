@@ -1,0 +1,19 @@
+/*
+Theme Name: Great Homecare
+Theme URI: https://greathomecareservices.com
+Author: Great Homecare Services
+Description: Design-system theme for Great Homecare Services, a non-medical home care agency serving Toronto and the GTA. Classic PHP templates with a token-driven component library. No page builder.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.0
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: great-homecare
+Tags: accessibility-ready, custom-menu, custom-logo, translation-ready
+
+This theme's real styles live in assets/css/ and are enqueued from inc/enqueue.php.
+WordPress requires this file to exist and to carry the header above, so it is
+intentionally left without layout rules -- editing this file will not change the
+site. Start at assets/css/tokens.css instead.
+*/

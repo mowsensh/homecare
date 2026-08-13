@@ -1,0 +1,83 @@
+/**
+ * Notice.
+ *
+ * Form confirmations, inline warnings, empty-state messages. The brief requires
+ * a confirmation message after every form submit, and this is it.
+ *
+ * Colour is never the only signal: each variant carries its own icon, and the
+ * text says what happened in words. A colourblind user or someone on a
+ * monochrome display gets the same information.
+ */
+
+.ghc-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ghc-space-sm);
+	padding: var(--ghc-space-md);
+	border-radius: var(--ghc-radius-lg);
+	border-inline-start: 4px solid var(--ghc-color-heading);
+	background-color: var(--ghc-cream-100);
+	color: var(--ghc-color-text);
+}
+
+.ghc-notice__icon {
+	flex: none;
+	color: var(--ghc-color-heading);
+}
+
+.ghc-notice__body > :first-child {
+	margin-block-start: 0;
+}
+
+.ghc-notice__body > :last-child {
+	margin-block-end: 0;
+}
+
+.ghc-notice__title {
+	margin-block: 0 var(--ghc-space-3xs);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-base);
+	font-weight: var(--ghc-weight-bold);
+	color: inherit;
+}
+
+.ghc-notice--success {
+	border-inline-start-color: var(--ghc-color-success);
+	background-color: color-mix(in srgb, var(--ghc-success-600) 8%, transparent);
+}
+
+.ghc-notice--success .ghc-notice__icon,
+.ghc-notice--success .ghc-notice__title {
+	color: var(--ghc-color-success);
+}
+
+.ghc-notice--error {
+	border-inline-start-color: var(--ghc-color-error);
+	background-color: color-mix(in srgb, var(--ghc-error-600) 7%, transparent);
+}
+
+.ghc-notice--error .ghc-notice__icon,
+.ghc-notice--error .ghc-notice__title {
+	color: var(--ghc-color-error);
+}
+
+.ghc-notice--info {
+	border-inline-start-color: var(--ghc-color-accent-decorative);
+	background-color: color-mix(in srgb, var(--ghc-gold-500) 10%, transparent);
+}
+
+.ghc-notice--info .ghc-notice__icon,
+.ghc-notice--info .ghc-notice__title {
+	color: var(--ghc-color-accent);
+}
+
+/* On a navy band the tinted backgrounds disappear; use a translucent panel. */
+.ghc-surface-inverse .ghc-notice {
+	background-color: color-mix(in srgb, var(--ghc-cream-50) 8%, transparent);
+	color: var(--ghc-color-text);
+}
+
+.ghc-surface-inverse .ghc-notice__icon,
+.ghc-surface-inverse .ghc-notice__title {
+	color: var(--ghc-gold-500);
+}

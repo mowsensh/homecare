@@ -1,0 +1,247 @@
+/**
+ * Site header and primary navigation.
+ *
+ * PROGRESSIVE ENHANCEMENT, and it matters here:
+ *
+ * The mobile navigation is visible by default and the toggle button is hidden.
+ * JavaScript then sets data-enhanced="true" on the header, which reveals the
+ * toggle and collapses the menu. If navigation.js fails to load, is blocked, or
+ * throws, the result is a plain stacked list of links -- a slightly long page,
+ * but a completely usable site.
+ *
+ * The reverse (hidden by default, revealed by JS) is the common approach and it
+ * means a single script error hides the entire navigation with no way back.
+ * For an audience that includes older users on older devices, that trade is not
+ * worth making.
+ */
+
+:root {
+	--ghc-header-height: 4.5rem;
+}
+
+.ghc-site-header {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: var(--ghc-z-header);
+	background-color: var(--ghc-cream-50);
+	border-block-end: 1px solid var(--ghc-color-border);
+}
+
+.ghc-site-header__inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ghc-space-md);
+	min-block-size: var(--ghc-header-height);
+	padding-block: var(--ghc-space-2xs);
+}
+
+/*
+ * Below the desktop breakpoint the navigation takes a row of its own beneath
+ * the logo and actions. Ordering it last rather than reordering the markup
+ * keeps the DOM in reading order for screen readers and keyboard users.
+ */
+.ghc-site-nav {
+	flex-basis: 100%;
+	order: 3;
+}
+
+.ghc-site-header__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--ghc-space-sm);
+}
+
+/*
+ * The header phone is a convenience duplicate -- the hero and the footer both
+ * carry it prominently -- so it is the first thing to drop when the row gets
+ * tight. It appears only once there is genuinely room beside the navigation and
+ * the call to action, which measurement puts at about 1360px.
+ */
+.ghc-site-header__phone {
+	display: none;
+}
+
+@media (min-width: 85rem) {
+
+	.ghc-site-header__phone {
+		display: inline-flex;
+	}
+}
+
+/*
+ * The call to action must never wrap to two lines. "Request a Consultation" is
+ * the longest label on the site and .ghc-button balances its text by default,
+ * which in a cramped header produces a double-height button that shunts
+ * everything else out of alignment.
+ */
+.ghc-site-header__actions .ghc-button {
+	white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle
+   --------------------------------------------------------------------------
+   Hidden until JS says otherwise -- see the note at the top of this file.
+   -------------------------------------------------------------------------- */
+
+.ghc-nav-toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ghc-space-3xs);
+	min-inline-size: var(--ghc-tap-min);
+	min-block-size: var(--ghc-tap-min);
+	padding-inline: var(--ghc-space-2xs);
+	background-color: transparent;
+	border: 1px solid var(--ghc-color-border-control);
+	border-radius: var(--ghc-radius-md);
+	color: var(--ghc-color-heading);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-semibold);
+}
+
+.ghc-site-header[data-enhanced='true'] .ghc-nav-toggle {
+	display: inline-flex;
+}
+
+.ghc-nav-toggle__close {
+	display: none;
+}
+
+.ghc-nav-toggle[aria-expanded='true'] .ghc-nav-toggle__open {
+	display: none;
+}
+
+.ghc-nav-toggle[aria-expanded='true'] .ghc-nav-toggle__close {
+	display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation
+   -------------------------------------------------------------------------- */
+
+.ghc-site-nav__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ghc-space-3xs);
+	list-style: none;
+	margin: 0;
+	padding: 0 0 var(--ghc-space-md);
+}
+
+.ghc-site-nav a {
+	display: flex;
+	align-items: center;
+	min-block-size: var(--ghc-tap-min);
+	padding-inline: var(--ghc-space-2xs);
+	color: var(--ghc-color-heading);
+	font-weight: var(--ghc-weight-semibold);
+	text-decoration: none;
+}
+
+.ghc-site-nav a:hover {
+	color: var(--ghc-color-link);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.25em;
+}
+
+/*
+ * Current page marker. aria-current is set by WordPress on the matching menu
+ * item, so styling the attribute keeps the visual and the announced state in
+ * sync automatically.
+ */
+.ghc-site-nav [aria-current='page'] {
+	color: var(--ghc-color-link);
+	box-shadow: inset 0 -3px 0 0 var(--ghc-color-accent-decorative);
+}
+
+/* Collapsed state, only ever applied once JS has taken over. */
+.ghc-site-header[data-enhanced='true'] .ghc-site-nav {
+	display: none;
+	padding-block-start: var(--ghc-space-2xs);
+	border-block-start: 1px solid var(--ghc-color-border);
+}
+
+.ghc-site-header[data-enhanced='true'][data-nav-open='true'] .ghc-site-nav {
+	display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop
+   --------------------------------------------------------------------------
+   Above this width the menu is always visible and the toggle never is,
+   regardless of the enhanced state.
+
+   72rem rather than the more usual 64rem, and the number is measured rather
+   than chosen: logo (234) + seven nav items (~545 once the gaps below are
+   applied) + the call to action (215) + flex gaps needs ~1042px of content.
+   Below 72rem there is not enough room, and forcing it produces the two-row
+   navigation this breakpoint exists to prevent. Tablets get the toggle, which
+   is the better outcome.
+
+   If nav items are added or renamed, re-measure. A seven-item menu is close to
+   the limit for a single row at this type size.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 72rem) {
+
+	.ghc-site-header__inner {
+		flex-wrap: nowrap;
+	}
+
+	.ghc-site-header[data-enhanced='true'] .ghc-nav-toggle {
+		display: none;
+	}
+
+	.ghc-site-header[data-enhanced='true'] .ghc-site-nav {
+		display: block;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+
+	.ghc-site-nav {
+		flex: 1 1 auto;
+		flex-basis: auto;
+		order: 0;
+	}
+
+	/*
+	 * Tighter than the mobile stack. Measured, not guessed: at 1344px the row
+	 * needs logo (282) + nav + actions (417) + two 24px gaps. With the mobile
+	 * link padding the nav wants 545px and the row totals 1292 against 1280
+	 * available -- twelve pixels short, which is why it broke to two lines.
+	 *
+	 * Dropping the horizontal padding recovers ~56px across seven links and
+	 * leaves ~44px of slack. Separation comes from the 12px gap instead. The
+	 * 44px tap-target height is untouched; only the padding goes.
+	 *
+	 * flex-wrap stays wrap: if a future menu outgrows the row it should fall to
+	 * a second line rather than overflow into a horizontal scrollbar.
+	 */
+	.ghc-site-nav__list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--ghc-space-2xs) var(--ghc-space-xs);
+		padding-block-end: 0;
+	}
+
+	.ghc-site-nav a {
+		padding-inline: 0;
+		white-space: nowrap;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Skip link
+   --------------------------------------------------------------------------
+   Uses .ghc-sr-only--focusable from utilities.css. Must remain the first
+   focusable element in the document.
+   -------------------------------------------------------------------------- */
+
+.ghc-skip-link {
+	position: absolute;
+}

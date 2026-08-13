@@ -1,0 +1,96 @@
+/**
+ * Logo.
+ *
+ * The client supplied a 2000x2000 PNG whose corners are opaque white and which
+ * contains no transparent pixels. It sits fine on cream; on navy or gold it
+ * shows as a white square. Until a vector or transparent version arrives, the
+ * component renders a typographic wordmark on dark surfaces instead of the
+ * image -- see logo.php.
+ *
+ * OUTSTANDING CLIENT ITEM: vector logo (SVG/AI/EPS) and a transparent PNG.
+ */
+
+/*
+ * min-block-size, not just the text height: below 30rem the tagline is hidden
+ * and the wordmark alone is only ~20px tall, which is under the 44px tap
+ * target the brief requires. The logo is a link to the home page and has to be
+ * comfortably tappable.
+ */
+.ghc-logo {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ghc-space-2xs);
+	min-block-size: var(--ghc-tap-min);
+	color: var(--ghc-color-heading);
+	text-decoration: none;
+}
+
+.ghc-logo:hover {
+	color: var(--ghc-color-heading);
+}
+
+.ghc-logo__mark {
+	flex: none;
+}
+
+.ghc-logo__mark img {
+	block-size: auto;
+	max-block-size: 3rem;
+	inline-size: auto;
+}
+
+.ghc-logo__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1em;
+}
+
+.ghc-logo__wordmark {
+	font-family: var(--ghc-font-heading);
+	font-size: var(--ghc-text-lg);
+	font-weight: var(--ghc-weight-bold);
+	letter-spacing: var(--ghc-tracking-tight);
+	line-height: var(--ghc-leading-none);
+	color: var(--ghc-color-heading);
+}
+
+/*
+ * The tagline is a registered mark and must always render with its symbol.
+ * Note text-transform is NOT used here -- uppercasing "From Our Heart to
+ * Yours®" would misrepresent the mark as written.
+ */
+.ghc-logo__tagline {
+	color: var(--ghc-color-accent);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-2xs);
+	font-weight: var(--ghc-weight-semibold);
+	letter-spacing: 0.04em;
+	line-height: var(--ghc-leading-normal);
+}
+
+/* --------------------------------------------------------------------------
+   Sizes
+   -------------------------------------------------------------------------- */
+
+.ghc-logo--sm .ghc-logo__wordmark {
+	font-size: var(--ghc-text-md);
+}
+
+.ghc-logo--sm .ghc-logo__mark img {
+	max-block-size: 2.25rem;
+}
+
+.ghc-logo--lg .ghc-logo__wordmark {
+	font-size: var(--ghc-text-2xl);
+}
+
+.ghc-logo--lg .ghc-logo__mark img {
+	max-block-size: 4rem;
+}
+
+@media (max-width: 30rem) {
+
+	.ghc-logo__tagline {
+		display: none;
+	}
+}

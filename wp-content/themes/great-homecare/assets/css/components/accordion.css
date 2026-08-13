@@ -1,0 +1,133 @@
+/**
+ * Accordion -- built on native <details>/<summary>.
+ *
+ * No JavaScript. Keyboard support, the expanded/collapsed state announcement
+ * and the open/close behaviour all come from the browser, which means they
+ * cannot break, cannot be half-implemented, and work before any script loads.
+ * A hand-rolled ARIA accordion would be more code and less accessible.
+ *
+ * FAQPage structured data is deliberately not emitted here -- schema is phase
+ * two, and the brief warns against shipping schema that references staging URLs.
+ */
+
+.ghc-accordion {
+	border-block-start: 1px solid var(--ghc-color-border);
+}
+
+.ghc-accordion__item {
+	border-block-end: 1px solid var(--ghc-color-border);
+}
+
+/* --------------------------------------------------------------------------
+   Summary
+   --------------------------------------------------------------------------
+   The whole row is the target, and it clears 44px by padding plus the min
+   height -- an accordion header that is only as tall as its text is a common
+   tap-target failure.
+   -------------------------------------------------------------------------- */
+
+.ghc-accordion__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ghc-space-md);
+	min-block-size: var(--ghc-tap-min);
+	padding-block: var(--ghc-space-md);
+	color: var(--ghc-color-heading);
+	cursor: pointer;
+	font-family: var(--ghc-font-heading);
+	font-size: var(--ghc-text-lg);
+	font-weight: var(--ghc-weight-semibold);
+	line-height: var(--ghc-leading-snug);
+
+	/* Remove the default disclosure triangle in every engine. */
+	list-style: none;
+}
+
+.ghc-accordion__summary::-webkit-details-marker {
+	display: none;
+}
+
+.ghc-accordion__summary:hover {
+	color: var(--ghc-color-link);
+}
+
+/*
+ * Focus ring on the summary row rather than the default browser outline, which
+ * on some engines wraps the entire open panel.
+ */
+.ghc-accordion__summary:focus-visible {
+	outline: var(--ghc-focus-width) solid var(--ghc-color-focus);
+	outline-offset: -2px;
+	border-radius: var(--ghc-radius-sm);
+}
+
+.ghc-accordion__marker {
+	display: grid;
+	place-items: center;
+	flex: none;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: var(--ghc-radius-pill);
+	background-color: var(--ghc-gold-200);
+	color: var(--ghc-navy-800);
+	transition: transform var(--ghc-duration-base) var(--ghc-ease);
+}
+
+.ghc-surface-inverse .ghc-accordion__marker {
+	background-color: color-mix(in srgb, var(--ghc-cream-50) 12%, transparent);
+	color: var(--ghc-gold-500);
+}
+
+.ghc-accordion__marker .ghc-icon {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+}
+
+.ghc-accordion__item[open] .ghc-accordion__marker {
+	transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   Panel
+   -------------------------------------------------------------------------- */
+
+.ghc-accordion__panel {
+	max-inline-size: var(--ghc-measure);
+	padding-block-end: var(--ghc-space-md);
+	color: var(--ghc-color-text);
+}
+
+.ghc-accordion__panel > :first-child {
+	margin-block-start: 0;
+}
+
+.ghc-accordion__panel > :last-child {
+	margin-block-end: 0;
+}
+
+/*
+ * Gentle reveal. details cannot transition its own height without JS, so this
+ * fades and lifts the panel contents only -- enough to feel considered,
+ * cheap enough that it cannot jank. Suppressed under reduced motion by the
+ * duration tokens collapsing to 1ms.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	.ghc-accordion__item[open] .ghc-accordion__panel {
+		animation: ghc-accordion-reveal var(--ghc-duration-base) var(--ghc-ease-out);
+	}
+}
+
+@keyframes ghc-accordion-reveal {
+
+	from {
+		opacity: 0;
+		transform: translateY(-0.375rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

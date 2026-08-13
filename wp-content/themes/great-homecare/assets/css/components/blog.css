@@ -1,0 +1,175 @@
+/**
+ * Blog / Resources -- post card, pagination, empty state.
+ *
+ * The brief asks for the archive and single templates to exist even if the
+ * section launches with no posts, and explicitly rules out "coming soon"
+ * filler. Hence the empty state below: it says something true and useful
+ * instead.
+ */
+
+/* --------------------------------------------------------------------------
+   Post card
+   --------------------------------------------------------------------------
+   Builds on .ghc-card. Only the parts that differ live here.
+   -------------------------------------------------------------------------- */
+
+.ghc-post-card {
+	padding: 0;
+	overflow: hidden;
+}
+
+.ghc-post-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ghc-space-xs);
+	flex: 1 1 auto;
+	padding: var(--ghc-space-lg);
+}
+
+.ghc-post-card__title {
+	margin-block: 0;
+	font-size: var(--ghc-text-xl);
+}
+
+.ghc-post-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ghc-post-card__excerpt {
+	margin-block: 0;
+	flex: 1 1 auto;
+}
+
+.ghc-post-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ghc-space-3xs) var(--ghc-space-sm);
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+/* Dot separator between meta items, suppressed before the first. */
+.ghc-post-card__meta > * + *::before {
+	content: '·';
+	margin-inline-end: var(--ghc-space-2xs);
+}
+
+.ghc-post-card__category {
+	color: var(--ghc-color-accent);
+	font-weight: var(--ghc-weight-semibold);
+}
+
+/* --------------------------------------------------------------------------
+   Single post
+   -------------------------------------------------------------------------- */
+
+.ghc-entry__header {
+	max-inline-size: var(--ghc-measure);
+	margin-block-end: var(--ghc-space-lg);
+}
+
+.ghc-entry__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ghc-space-3xs) var(--ghc-space-sm);
+	margin-block-start: var(--ghc-space-sm);
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-entry__media {
+	margin-block-end: var(--ghc-space-xl);
+}
+
+/* --------------------------------------------------------------------------
+   Pagination
+   --------------------------------------------------------------------------
+   Every control is a 44px target. WordPress's default markup gives links and
+   a span for the current page, so both are styled.
+   -------------------------------------------------------------------------- */
+
+.ghc-pagination {
+	margin-block-start: var(--ghc-space-2xl);
+}
+
+.ghc-pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ghc-space-2xs);
+}
+
+.ghc-pagination :is(a, span).page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: var(--ghc-tap-min);
+	min-block-size: var(--ghc-tap-min);
+	padding-inline: var(--ghc-space-2xs);
+	border: 1px solid var(--ghc-color-border);
+	border-radius: var(--ghc-radius-md);
+	color: var(--ghc-color-heading);
+	font-weight: var(--ghc-weight-semibold);
+	text-decoration: none;
+}
+
+.ghc-pagination a.page-numbers:hover {
+	border-color: var(--ghc-color-accent-decorative);
+	background-color: var(--ghc-cream-100);
+}
+
+.ghc-pagination .page-numbers.current {
+	background-color: var(--ghc-navy-800);
+	border-color: var(--ghc-navy-800);
+	color: var(--ghc-cream-50);
+}
+
+.ghc-pagination .page-numbers.dots {
+	border-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Empty state
+   --------------------------------------------------------------------------
+   Not "coming soon". It states plainly that there is nothing here yet and
+   offers the reader the thing they actually came for -- a way to make contact.
+   -------------------------------------------------------------------------- */
+
+.ghc-empty-state {
+	display: grid;
+	justify-items: center;
+	gap: var(--ghc-space-sm);
+	max-inline-size: var(--ghc-measure-narrow);
+	margin-inline: auto;
+	padding-block: var(--ghc-space-2xl);
+	text-align: center;
+}
+
+.ghc-empty-state__icon {
+	display: grid;
+	place-items: center;
+	inline-size: 4rem;
+	block-size: 4rem;
+	border-radius: var(--ghc-radius-pill);
+	background-color: var(--ghc-gold-200);
+	color: var(--ghc-navy-800);
+}
+
+.ghc-empty-state__icon .ghc-icon {
+	inline-size: 2rem;
+	block-size: 2rem;
+}
+
+.ghc-empty-state__title {
+	margin-block: 0;
+	font-size: var(--ghc-text-2xl);
+}
+
+.ghc-empty-state__text {
+	margin-block: 0;
+	color: var(--ghc-color-text);
+}

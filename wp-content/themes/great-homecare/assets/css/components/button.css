@@ -1,0 +1,148 @@
+/**
+ * Button.
+ *
+ * Three variants, two sizes. Every one clears the 44px minimum tap target the
+ * brief requires -- that is enforced by min-block-size here rather than left to
+ * padding arithmetic, so a button with a short label cannot quietly shrink
+ * below it.
+ *
+ * Colours come from the semantic layer, so a button on a navy band inverts by
+ * itself. There is deliberately no --inverse variant.
+ */
+
+.ghc-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ghc-space-2xs);
+	min-block-size: var(--ghc-tap-min);
+	padding: var(--ghc-space-xs) var(--ghc-space-md);
+	border: 2px solid transparent;
+	border-radius: var(--ghc-radius-md);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-base);
+	font-weight: var(--ghc-weight-semibold);
+	line-height: var(--ghc-leading-normal);
+	text-align: center;
+	text-decoration: none;
+	transition:
+		background-color var(--ghc-duration-fast) var(--ghc-ease),
+		border-color var(--ghc-duration-fast) var(--ghc-ease),
+		color var(--ghc-duration-fast) var(--ghc-ease),
+		transform var(--ghc-duration-fast) var(--ghc-ease);
+}
+
+/*
+ * A button label must never wrap to a single dangling word or overflow at
+ * 360px. "Request a Consultation" is 24 characters and is the longest label
+ * the site uses.
+ */
+.ghc-button {
+	max-inline-size: 100%;
+	text-wrap: balance;
+}
+
+.ghc-button:active {
+	transform: translateY(1px);
+}
+
+.ghc-button .ghc-icon {
+	inline-size: 1.25em;
+	block-size: 1.25em;
+}
+
+/* --------------------------------------------------------------------------
+   Primary -- the "Request a Consultation" call to action
+   --------------------------------------------------------------------------
+   Gold fill with navy text is 6.02:1. This is the one place gold-500 is
+   allowed to dominate on a light surface, because here it is a background and
+   the text on it is navy.
+   -------------------------------------------------------------------------- */
+
+.ghc-button--primary {
+	background-color: var(--ghc-color-accent-decorative);
+	color: var(--ghc-color-on-accent);
+	border-color: var(--ghc-color-accent-decorative);
+}
+
+.ghc-button--primary:hover {
+	background-color: var(--ghc-gold-700);
+	border-color: var(--ghc-gold-700);
+	color: var(--ghc-cream-50);
+}
+
+/* --------------------------------------------------------------------------
+   Secondary -- outlined
+   -------------------------------------------------------------------------- */
+
+.ghc-button--secondary {
+	background-color: transparent;
+	color: var(--ghc-color-heading);
+	border-color: currentcolor;
+}
+
+.ghc-button--secondary:hover {
+	background-color: var(--ghc-color-heading);
+	color: var(--ghc-color-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Text -- lowest emphasis, for "read more" style links
+   --------------------------------------------------------------------------
+   Keeps the 44px target even though it looks like a link, because on a phone
+   it is still a thing people tap.
+   -------------------------------------------------------------------------- */
+
+.ghc-button--text {
+	padding-inline: 0;
+	background-color: transparent;
+	color: var(--ghc-color-link);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+.ghc-button--text:hover {
+	color: var(--ghc-color-link-hover);
+	text-decoration-thickness: 2px;
+}
+
+.ghc-button--text .ghc-icon {
+	transition: transform var(--ghc-duration-fast) var(--ghc-ease);
+}
+
+.ghc-button--text:hover .ghc-icon {
+	transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Sizes and modifiers
+   -------------------------------------------------------------------------- */
+
+.ghc-button--lg {
+	min-block-size: 3.25rem;
+	padding-inline: var(--ghc-space-lg);
+	font-size: var(--ghc-text-md);
+}
+
+.ghc-button--full {
+	inline-size: 100%;
+}
+
+/*
+ * Below 26rem (roughly a 360px phone with the page gutter removed) a pair of
+ * side-by-side buttons leaves neither enough room. Stack them instead.
+ */
+@media (max-width: 26rem) {
+
+	.ghc-button-group .ghc-button:not(.ghc-button--text) {
+		inline-size: 100%;
+	}
+}
+
+.ghc-button[aria-disabled='true'],
+.ghc-button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	pointer-events: none;
+}

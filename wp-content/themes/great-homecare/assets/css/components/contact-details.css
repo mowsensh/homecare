@@ -1,0 +1,220 @@
+/**
+ * Contact details -- phone link, hours table, address.
+ *
+ * All of these read from ghc_brand(), so the phone number and address are
+ * identical everywhere by construction rather than by proofreading.
+ */
+
+/* --------------------------------------------------------------------------
+   Phone link
+   --------------------------------------------------------------------------
+   Always a real tel: link, on every viewport. A desktop user with a softphone
+   or a paired handset can use it, and the brief requires click-to-call work on
+   both iOS and Android.
+   -------------------------------------------------------------------------- */
+
+.ghc-phone {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ghc-space-2xs);
+	min-block-size: var(--ghc-tap-min);
+	color: var(--ghc-color-heading);
+	font-weight: var(--ghc-weight-semibold);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.ghc-phone:hover {
+	color: var(--ghc-color-link);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+.ghc-phone__icon {
+	color: var(--ghc-color-accent);
+	flex: none;
+}
+
+.ghc-phone__label {
+	display: block;
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-regular);
+}
+
+.ghc-phone--stacked {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+}
+
+.ghc-phone--lg {
+	font-size: var(--ghc-text-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Hours
+   --------------------------------------------------------------------------
+   Office hours and care availability are separate blocks with separate
+   headings. The brief names merging them as a high-risk mistake: the office is
+   open weekdays, but care itself runs 24/7, and a family reading "Sunday:
+   Closed" must not conclude nobody is available on a Sunday.
+   -------------------------------------------------------------------------- */
+
+.ghc-hours {
+	inline-size: 100%;
+	max-inline-size: 26rem;
+	border-collapse: collapse;
+}
+
+.ghc-hours th,
+.ghc-hours td {
+	padding-block: var(--ghc-space-2xs);
+	padding-inline: 0;
+	border-block-end: 1px solid var(--ghc-color-border);
+	vertical-align: baseline;
+}
+
+.ghc-hours th {
+	inline-size: 55%;
+	color: var(--ghc-color-text);
+	font-weight: var(--ghc-weight-regular);
+	text-align: start;
+}
+
+.ghc-hours td {
+	color: var(--ghc-color-heading);
+	font-weight: var(--ghc-weight-semibold);
+	text-align: end;
+}
+
+.ghc-hours tr:last-child :is(th, td) {
+	border-block-end: 0;
+}
+
+/*
+ * The care-availability callout. Visually distinct from the table above it so
+ * the two can never be read as one list.
+ */
+.ghc-availability {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ghc-space-sm);
+	max-inline-size: 26rem;
+	margin-block-start: var(--ghc-space-md);
+	padding: var(--ghc-space-sm) var(--ghc-space-md);
+	background-color: color-mix(in srgb, var(--ghc-gold-500) 12%, transparent);
+	border-inline-start: 4px solid var(--ghc-color-accent-decorative);
+	border-radius: var(--ghc-radius-md);
+}
+
+.ghc-surface-inverse .ghc-availability {
+	background-color: color-mix(in srgb, var(--ghc-cream-50) 8%, transparent);
+}
+
+.ghc-availability__icon {
+	flex: none;
+	color: var(--ghc-color-accent);
+}
+
+.ghc-availability__title {
+	margin-block: 0 var(--ghc-space-3xs);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-bold);
+	letter-spacing: var(--ghc-tracking-wide);
+	text-transform: uppercase;
+	color: var(--ghc-color-accent);
+}
+
+.ghc-availability__text {
+	margin-block: 0;
+	font-weight: var(--ghc-weight-semibold);
+	color: var(--ghc-color-heading);
+}
+
+/* --------------------------------------------------------------------------
+   Address and contact list
+   -------------------------------------------------------------------------- */
+
+.ghc-contact-list {
+	display: grid;
+	gap: var(--ghc-space-md);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ghc-contact-list__item {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ghc-space-sm);
+}
+
+.ghc-contact-list__icon {
+	flex: none;
+	margin-block-start: 0.15em;
+	color: var(--ghc-color-accent);
+}
+
+.ghc-contact-list__label {
+	display: block;
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-contact-list__value {
+	color: var(--ghc-color-heading);
+	font-style: normal;
+	font-weight: var(--ghc-weight-semibold);
+}
+
+/*
+ * The phone and email entries are links, so they carry the 44px minimum. The
+ * address is not a link and does not need it.
+ */
+a.ghc-contact-list__value {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--ghc-tap-min);
+}
+
+/*
+ * break-word, not anywhere: `anywhere` will split a long email address
+ * mid-word even when the column could accommodate it by wrapping normally,
+ * producing "info@greathomecareservi / ces.com". break-word only breaks when
+ * there is genuinely no other option.
+ */
+.ghc-contact-list a {
+	color: inherit;
+	overflow-wrap: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Service areas
+   -------------------------------------------------------------------------- */
+
+.ghc-area-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ghc-space-2xs);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ghc-area-list__item {
+	padding: var(--ghc-space-3xs) var(--ghc-space-sm);
+	background-color: var(--ghc-color-bg-raised);
+	border: 1px solid var(--ghc-color-border);
+	border-radius: var(--ghc-radius-pill);
+	color: var(--ghc-color-heading);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-semibold);
+}
+
+.ghc-surface-inverse .ghc-area-list__item {
+	background-color: color-mix(in srgb, var(--ghc-cream-50) 10%, transparent);
+	border-color: color-mix(in srgb, var(--ghc-cream-50) 22%, transparent);
+}

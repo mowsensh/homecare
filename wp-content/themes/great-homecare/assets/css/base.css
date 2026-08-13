@@ -1,0 +1,334 @@
+/**
+ * Base -- element defaults and the rich-text prose treatment.
+ *
+ * Everything here is unclassed element styling plus .ghc-prose. Component
+ * styles belong in components/, not here.
+ *
+ * Note on the global reset: the sibling wp-starter theme deliberately avoids
+ * `* { box-sizing }` because a global reset breaks Elementor's box model. This
+ * project has no page builder, so the global reset is the correct call and the
+ * scoped-list workaround would be cargo cult.
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Document
+   ========================================================================== */
+
+html {
+	/*
+	 * Anchored service sections on the Services page must not land underneath
+	 * the sticky header. scroll-padding on the root handles every anchor jump
+	 * in one place, including the browser's own :target scroll.
+	 */
+	scroll-padding-block-start: calc(var(--ghc-header-height, 4.5rem) + var(--ghc-space-md));
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	html:focus-within {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	margin: 0;
+	background-color: var(--ghc-color-bg);
+	color: var(--ghc-color-text);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-base);
+	font-weight: var(--ghc-weight-regular);
+	line-height: var(--ghc-leading-relaxed);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================================
+   Headings
+   ==========================================================================
+   Fraunces carries an optical-size axis; letting the browser drive it means
+   large headings get the tighter, more characterful drawing and small ones
+   stay legible. That is the whole reason to use a variable font here.
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin-block: 0 var(--ghc-space-sm);
+	color: var(--ghc-color-heading);
+	font-family: var(--ghc-font-heading);
+	font-optical-sizing: auto;
+	font-weight: var(--ghc-weight-semibold);
+	line-height: var(--ghc-leading-snug);
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--ghc-text-4xl);
+	letter-spacing: var(--ghc-tracking-tight);
+	line-height: var(--ghc-leading-tight);
+}
+
+h2 {
+	font-size: var(--ghc-text-3xl);
+	letter-spacing: var(--ghc-tracking-tight);
+}
+
+h3 {
+	font-size: var(--ghc-text-2xl);
+}
+
+h4 {
+	font-size: var(--ghc-text-xl);
+}
+
+h5 {
+	font-size: var(--ghc-text-lg);
+}
+
+h6 {
+	font-size: var(--ghc-text-md);
+}
+
+/* ==========================================================================
+   Text
+   ========================================================================== */
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure,
+pre,
+table {
+	margin-block: 0 var(--ghc-space-md);
+}
+
+:is(p, ul, ol, dl, blockquote, figure, pre, table):last-child {
+	margin-block-end: 0;
+}
+
+a {
+	color: var(--ghc-color-link);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition: color var(--ghc-duration-fast) var(--ghc-ease);
+}
+
+a:hover {
+	color: var(--ghc-color-link-hover);
+	text-decoration-thickness: 2px;
+}
+
+strong,
+b {
+	font-weight: var(--ghc-weight-semibold);
+}
+
+small {
+	font-size: var(--ghc-text-sm);
+}
+
+abbr[title] {
+	text-decoration: underline dotted;
+	cursor: help;
+}
+
+hr {
+	height: 1px;
+	margin-block: var(--ghc-space-xl);
+	border: 0;
+	background-color: var(--ghc-color-border);
+}
+
+::selection {
+	background-color: var(--ghc-gold-200);
+	color: var(--ghc-navy-900);
+}
+
+/* ==========================================================================
+   Focus
+   ==========================================================================
+   :focus-visible only, so a mouse click on a button does not leave a ring
+   behind, but every keyboard user gets one. --ghc-color-focus is re-mapped by
+   .ghc-surface-inverse, which is why a single rule covers navy bands too.
+
+   Never remove this without replacing it. The brief lists visible focus states
+   as an accessibility requirement, and this audience relies on them.
+   ========================================================================== */
+
+:focus-visible {
+	outline: var(--ghc-focus-width) solid var(--ghc-color-focus);
+	outline-offset: var(--ghc-focus-offset);
+	border-radius: var(--ghc-radius-sm);
+}
+
+/* ==========================================================================
+   Media
+   ========================================================================== */
+
+img,
+picture,
+svg,
+video,
+canvas {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+img {
+	/*
+	 * Paired with the width/height attributes WordPress emits, this reserves
+	 * the right box before the image loads. It is most of the cumulative
+	 * layout shift budget on an image-led page.
+	 */
+	background-color: var(--ghc-cream-100);
+}
+
+svg {
+	fill: currentcolor;
+}
+
+.ghc-icon {
+	inline-size: 1.5em;
+	block-size: 1.5em;
+	flex: none;
+}
+
+.ghc-sprite {
+	display: none;
+}
+
+/* ==========================================================================
+   Forms -- element level only
+   ==========================================================================
+   The styled field component lives in components/field.css. This block just
+   stops browsers doing something unhelpful by default.
+   ========================================================================== */
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+textarea {
+	resize: vertical;
+	min-block-size: 8rem;
+}
+
+button {
+	cursor: pointer;
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+
+table {
+	inline-size: 100%;
+	border-collapse: collapse;
+	text-align: start;
+}
+
+caption {
+	margin-block-end: var(--ghc-space-xs);
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+	text-align: start;
+}
+
+th,
+td {
+	padding: var(--ghc-space-xs) var(--ghc-space-sm);
+	border-block-end: 1px solid var(--ghc-color-border);
+	vertical-align: top;
+}
+
+th {
+	color: var(--ghc-color-heading);
+	font-weight: var(--ghc-weight-semibold);
+}
+
+/* ==========================================================================
+   Prose
+   ==========================================================================
+   Wraps the_content() on legal pages, blog posts and any long-form copy. The
+   measure cap is the point: legal pages are the easiest place for a 1400px-wide
+   wall of 18px text to appear, and it is unreadable.
+   ========================================================================== */
+
+.ghc-prose {
+	max-inline-size: var(--ghc-measure);
+}
+
+.ghc-prose > * + * {
+	margin-block-start: var(--ghc-space-md);
+}
+
+.ghc-prose :is(h2, h3, h4) {
+	margin-block-start: var(--ghc-space-xl);
+}
+
+.ghc-prose :is(h2, h3, h4):first-child {
+	margin-block-start: 0;
+}
+
+.ghc-prose :is(ul, ol) {
+	padding-inline-start: var(--ghc-space-md);
+}
+
+.ghc-prose li + li {
+	margin-block-start: var(--ghc-space-2xs);
+}
+
+.ghc-prose li::marker {
+	color: var(--ghc-color-accent);
+}
+
+/*
+ * No font-style: italic here. Only the upright face of each family is loaded,
+ * so an italic request makes the browser synthesise a slanted version -- on a
+ * serif with real optical sizing that looks conspicuously wrong. Emphasis comes
+ * from the display face, the accent rule and the size instead.
+ */
+.ghc-prose blockquote {
+	margin-inline: 0;
+	padding-inline-start: var(--ghc-space-md);
+	border-inline-start: 3px solid var(--ghc-color-accent-decorative);
+	color: var(--ghc-color-heading);
+	font-family: var(--ghc-font-heading);
+	font-size: var(--ghc-text-md);
+}
+
+.ghc-prose :is(img, figure) {
+	border-radius: var(--ghc-radius-md);
+}
+
+.ghc-prose figcaption {
+	margin-block-start: var(--ghc-space-2xs);
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+/*
+ * Long unbroken strings -- an email address or a URL in a legal page -- must
+ * not force a horizontal scrollbar at 360px.
+ */
+.ghc-prose :is(p, li, td, dd) {
+	overflow-wrap: break-word;
+}

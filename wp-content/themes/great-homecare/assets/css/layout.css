@@ -1,0 +1,261 @@
+/**
+ * Layout primitives.
+ *
+ * Five objects cover nearly every arrangement on this site: section, container,
+ * grid, stack, cluster. Reach for these before writing a bespoke flexbox rule
+ * in a component -- consistent spacing is most of what stops a site looking,
+ * in the client's words, "messy".
+ */
+
+/* ==========================================================================
+   Section
+   ==========================================================================
+   One band of a page. Owns the vertical rhythm; a component inside a section
+   must never set its own top or bottom page-level padding.
+   ========================================================================== */
+
+.ghc-section {
+	padding-block: var(--ghc-section-y);
+}
+
+.ghc-section--lg {
+	padding-block: var(--ghc-section-y-lg);
+}
+
+.ghc-section--flush-top {
+	padding-block-start: 0;
+}
+
+.ghc-section--flush-bottom {
+	padding-block-end: 0;
+}
+
+/*
+ * Two adjacent sections sharing a surface would read as one band with double
+ * padding in the middle. Collapse the seam so alternating surfaces stay
+ * legible and same-surface runs stay tight.
+ */
+.ghc-surface-page + .ghc-surface-page,
+.ghc-surface-soft + .ghc-surface-soft,
+.ghc-surface-inverse + .ghc-surface-inverse {
+	padding-block-start: 0;
+}
+
+/* ==========================================================================
+   Container
+   ==========================================================================
+   Horizontal width cap plus the page gutter. The gutter is what keeps text off
+   the screen edge at 360px, so a container is not optional on a text band.
+   ========================================================================== */
+
+.ghc-container {
+	max-inline-size: var(--ghc-container);
+	margin-inline: auto;
+	padding-inline: var(--ghc-gutter);
+}
+
+.ghc-container--wide {
+	max-inline-size: var(--ghc-container-wide);
+}
+
+.ghc-container--narrow {
+	max-inline-size: calc(var(--ghc-container-narrow) + (var(--ghc-gutter) * 2));
+}
+
+/* ==========================================================================
+   Grid
+   ==========================================================================
+   Responsive with no media queries: cards reflow when they run out of room
+   rather than at arbitrary widths. Override --ghc-grid-min to change the point
+   at which a row breaks.
+
+   min() guards the 360px case -- without it a 18rem minimum would overflow a
+   narrow phone.
+   ========================================================================== */
+
+.ghc-grid {
+	display: grid;
+	gap: var(--ghc-space-md);
+	grid-template-columns: repeat(auto-fit, minmax(min(var(--ghc-grid-min, 17rem), 100%), 1fr));
+}
+
+.ghc-grid--tight {
+	gap: var(--ghc-space-sm);
+}
+
+.ghc-grid--loose {
+	gap: var(--ghc-space-lg);
+}
+
+/*
+ * Fixed column counts, for sets where the number of columns is a design
+ * decision rather than something to leave to available space.
+ *
+ * Prefer these over .ghc-grid with a tuned --ghc-grid-min when the item count
+ * matters. Six service cards, for example, must never land in a 4 + 2 layout,
+ * and hitting that with auto-fit means finding a minimum that is simultaneously
+ * too wide for four columns at 1344px and narrow enough for three at 1024px --
+ * a window only a few pixels wide, which sub-pixel rounding can flip.
+ *
+ * --3 steps 1 -> 2 -> 3 rather than 1 -> 3: three columns at 768px leaves each
+ * card around 224px, which is too narrow for a heading and a sentence.
+ */
+.ghc-grid--2,
+.ghc-grid--3 {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+
+	.ghc-grid--2,
+	.ghc-grid--3 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 64rem) {
+
+	.ghc-grid--3 {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* ==========================================================================
+   Split
+   ==========================================================================
+   Text beside media. Stacks below the tablet breakpoint with the text first,
+   so a phone reads the message before the picture.
+   ========================================================================== */
+
+.ghc-split {
+	display: grid;
+	gap: var(--ghc-space-lg);
+	align-items: center;
+}
+
+@media (min-width: 48rem) {
+
+	.ghc-split {
+		grid-template-columns: 1fr 1fr;
+		gap: var(--ghc-space-2xl);
+	}
+
+	.ghc-split--text-wide {
+		grid-template-columns: 1.25fr 1fr;
+	}
+
+	.ghc-split--media-wide {
+		grid-template-columns: 1fr 1.25fr;
+	}
+
+	/*
+	 * Visually flips the columns without touching source order, so the DOM
+	 * still reads text-then-media for screen readers and keyboard users.
+	 */
+	.ghc-split--reverse > :first-child {
+		order: 2;
+	}
+}
+
+/* ==========================================================================
+   Stack
+   ==========================================================================
+   Vertical flow with one consistent gap. The owl selector applies space
+   *between* children only, so a stack never adds a trailing margin that
+   fights the section padding.
+   ========================================================================== */
+
+.ghc-stack {
+	display: flex;
+	flex-direction: column;
+}
+
+.ghc-stack > * {
+	margin-block: 0;
+}
+
+.ghc-stack > * + * {
+	margin-block-start: var(--ghc-stack-gap, var(--ghc-space-md));
+}
+
+.ghc-stack--3xs {
+	--ghc-stack-gap: var(--ghc-space-3xs);
+}
+
+.ghc-stack--2xs {
+	--ghc-stack-gap: var(--ghc-space-2xs);
+}
+
+.ghc-stack--xs {
+	--ghc-stack-gap: var(--ghc-space-xs);
+}
+
+.ghc-stack--sm {
+	--ghc-stack-gap: var(--ghc-space-sm);
+}
+
+.ghc-stack--lg {
+	--ghc-stack-gap: var(--ghc-space-lg);
+}
+
+.ghc-stack--xl {
+	--ghc-stack-gap: var(--ghc-space-xl);
+}
+
+/* ==========================================================================
+   Cluster
+   ==========================================================================
+   Horizontal group that wraps -- button pairs, tag lists, the footer's legal
+   links. Wrapping is the default because a row of buttons must never overflow
+   at 360px.
+   ========================================================================== */
+
+.ghc-cluster {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ghc-cluster-gap, var(--ghc-space-sm));
+}
+
+.ghc-cluster--2xs {
+	--ghc-cluster-gap: var(--ghc-space-2xs);
+}
+
+.ghc-cluster--xs {
+	--ghc-cluster-gap: var(--ghc-space-xs);
+}
+
+.ghc-cluster--md {
+	--ghc-cluster-gap: var(--ghc-space-md);
+}
+
+.ghc-cluster--lg {
+	--ghc-cluster-gap: var(--ghc-space-lg);
+}
+
+.ghc-cluster--between {
+	justify-content: space-between;
+}
+
+.ghc-cluster--center {
+	justify-content: center;
+}
+
+/* ==========================================================================
+   Centred text block
+   ========================================================================== */
+
+.ghc-center {
+	margin-inline: auto;
+	text-align: center;
+}
+
+.ghc-center .ghc-prose,
+.ghc-measure {
+	max-inline-size: var(--ghc-measure);
+	margin-inline: auto;
+}
+
+.ghc-measure--narrow {
+	max-inline-size: var(--ghc-measure-narrow);
+}

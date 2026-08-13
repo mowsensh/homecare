@@ -1,0 +1,157 @@
+/**
+ * Utilities.
+ *
+ * Deliberately short. A large utility layer turns into a second, undocumented
+ * design system that drifts from the tokens -- if you find yourself wanting a
+ * new utility, the answer is usually a component or a layout primitive.
+ *
+ * Loaded last so these win. That is the only reason they are allowed to be
+ * single-purpose.
+ */
+
+/* ==========================================================================
+   Screen reader
+   ==========================================================================
+   Content that must be announced but not seen: section labels for landmark
+   regions, "current page" markers, form instructions.
+
+   Do NOT use display:none for this -- it removes the element from the
+   accessibility tree entirely, which is the opposite of the intent.
+   ========================================================================== */
+
+.ghc-sr-only {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/*
+ * Visible again on focus -- this is what makes the skip link work: hidden
+ * until a keyboard user tabs to it, then a normal, visible control.
+ */
+.ghc-sr-only--focusable:focus,
+.ghc-sr-only--focusable:focus-visible {
+	position: fixed;
+	inset-block-start: var(--ghc-space-sm);
+	inset-inline-start: var(--ghc-space-sm);
+	z-index: var(--ghc-z-skip);
+	inline-size: auto;
+	block-size: auto;
+	padding: var(--ghc-space-xs) var(--ghc-space-md);
+	margin: 0;
+	overflow: visible;
+	clip-path: none;
+	background-color: var(--ghc-navy-800);
+	color: var(--ghc-cream-50);
+	border-radius: var(--ghc-radius-md);
+	box-shadow: var(--ghc-shadow-lg);
+	font-weight: var(--ghc-weight-semibold);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* ==========================================================================
+   Text
+   ========================================================================== */
+
+.ghc-text-center {
+	text-align: center;
+}
+
+.ghc-text-start {
+	text-align: start;
+}
+
+.ghc-text-muted {
+	color: var(--ghc-color-text-muted);
+}
+
+.ghc-text-sm {
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-text-lede {
+	font-size: var(--ghc-text-lg);
+	line-height: var(--ghc-leading-normal);
+	text-wrap: pretty;
+}
+
+/*
+ * Truncate to a fixed number of lines. Used on post excerpts so a long one
+ * cannot stretch a card out of alignment with its neighbours.
+ */
+.ghc-clamp {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--ghc-clamp-lines, 3);
+	line-clamp: var(--ghc-clamp-lines, 3);
+	overflow: hidden;
+}
+
+.ghc-clamp--2 {
+	--ghc-clamp-lines: 2;
+}
+
+.ghc-clamp--4 {
+	--ghc-clamp-lines: 4;
+}
+
+/* ==========================================================================
+   Flow control
+   ========================================================================== */
+
+.ghc-full-bleed {
+	inline-size: 100vw;
+	max-inline-size: 100vw;
+	margin-inline: calc(50% - 50vw);
+}
+
+.ghc-no-margin {
+	margin: 0;
+}
+
+/*
+ * Stretches a link to cover its whole card while leaving the real link text
+ * intact for screen readers. Any genuinely separate link inside the card needs
+ * position:relative to stay clickable above this.
+ */
+.ghc-stretch-link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: var(--ghc-z-base);
+}
+
+/* ==========================================================================
+   Print
+   ==========================================================================
+   Families do print care information to discuss with a relative, so this is
+   worth the ten lines.
+   ========================================================================== */
+
+@media print {
+
+	.ghc-site-header,
+	.ghc-site-footer,
+	.ghc-skip-link,
+	.ghc-nav-toggle {
+		display: none;
+	}
+
+	.ghc-section {
+		padding-block: var(--ghc-space-md);
+	}
+
+	/* Reveal destinations so a printed page keeps its references. */
+	.ghc-prose a[href^="http"]::after {
+		content: ' (' attr(href) ')';
+		font-size: 0.9em;
+		word-break: break-all;
+	}
+}

@@ -1,0 +1,146 @@
+/**
+ * Site footer.
+ *
+ * Carries the full NAP block, so it is the most schema-relevant markup on the
+ * site and every value in it comes from ghc_brand().
+ *
+ * The brief requires legal links to appear in the footer and nowhere else, and
+ * forbids empty social icons -- so there is no social row here. Add one only
+ * when there are real profiles to link to.
+ */
+
+.ghc-site-footer {
+	padding-block: var(--ghc-space-2xl) var(--ghc-space-lg);
+	background-color: var(--ghc-navy-900);
+}
+
+.ghc-site-footer__grid {
+	display: grid;
+	gap: var(--ghc-space-xl);
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+
+/*
+ * Column widths are driven by content, not symmetry: the hours table needs
+ * room for "Monday to Friday" beside "9:00 AM to 6:00 PM" on one line, and the
+ * contact column has to fit a 30-character email address without breaking it
+ * mid-word. The Explore column is the only one that can afford to be narrow.
+ */
+@media (min-width: 64rem) {
+
+	.ghc-site-footer__grid {
+		grid-template-columns: 1.2fr 0.7fr 1.2fr 1.2fr;
+	}
+}
+
+/*
+ * The hours table sizes itself to a content column here rather than the 26rem
+ * it gets on the Contact page.
+ */
+.ghc-site-footer .ghc-hours {
+	max-inline-size: none;
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-site-footer .ghc-hours th {
+	inline-size: auto;
+	padding-inline-end: var(--ghc-space-2xs);
+}
+
+.ghc-site-footer .ghc-availability {
+	max-inline-size: none;
+	padding: var(--ghc-space-xs) var(--ghc-space-sm);
+}
+
+.ghc-site-footer .ghc-availability__text {
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-site-footer__tagline {
+	margin-block: var(--ghc-space-sm) 0;
+	color: var(--ghc-color-text-muted);
+	max-inline-size: 28ch;
+}
+
+.ghc-site-footer__heading {
+	margin-block: 0 var(--ghc-space-sm);
+	color: var(--ghc-gold-500);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-bold);
+	letter-spacing: var(--ghc-tracking-wide);
+	text-transform: uppercase;
+}
+
+.ghc-site-footer__menu {
+	display: grid;
+	gap: var(--ghc-space-3xs);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/*
+ * Full 44px rather than a tighter 36px. It makes the footer taller, but the
+ * brief sets 44px as the minimum tap target and the audience is precisely the
+ * one that suffers from cramped footer links.
+ */
+.ghc-site-footer__menu a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--ghc-tap-min);
+	color: var(--ghc-color-text);
+	text-decoration: none;
+}
+
+.ghc-site-footer__menu a:hover {
+	color: var(--ghc-gold-500);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.25em;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom bar
+   -------------------------------------------------------------------------- */
+
+.ghc-site-footer__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ghc-space-sm) var(--ghc-space-lg);
+	margin-block-start: var(--ghc-space-2xl);
+	padding-block-start: var(--ghc-space-lg);
+	border-block-start: 1px solid color-mix(in srgb, var(--ghc-cream-50) 16%, transparent);
+}
+
+.ghc-site-footer__copyright {
+	margin-block: 0;
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-legal-menu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ghc-space-2xs) var(--ghc-space-md);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-legal-menu a {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: var(--ghc-tap-min);
+	color: var(--ghc-color-text-muted);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.ghc-legal-menu a:hover {
+	color: var(--ghc-cream-50);
+}

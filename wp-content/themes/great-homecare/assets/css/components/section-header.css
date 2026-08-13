@@ -1,0 +1,84 @@
+/**
+ * Section header -- eyebrow, heading and lede.
+ *
+ * Every band on the site opens with one of these, which is most of what makes
+ * separate pages feel like one site. The brief's warning that pages must not
+ * "feel separately designed" is addressed here more than anywhere else.
+ */
+
+.ghc-section-header {
+	max-inline-size: var(--ghc-measure);
+	margin-block-end: var(--ghc-space-xl);
+}
+
+.ghc-section-header--center {
+	margin-inline: auto;
+	text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Eyebrow
+   --------------------------------------------------------------------------
+   Uppercase and letter-spaced, so it needs the accent colour that is legal as
+   text -- gold-700 on light, gold-500 on navy. --ghc-color-accent already
+   resolves to the right one per surface.
+
+   Uppercase is applied in CSS rather than typed into the content, so screen
+   readers announce the original sentence case.
+   -------------------------------------------------------------------------- */
+
+.ghc-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: var(--ghc-space-2xs);
+	margin-block-end: var(--ghc-space-2xs);
+	color: var(--ghc-color-accent);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-bold);
+	letter-spacing: var(--ghc-tracking-wide);
+	line-height: var(--ghc-leading-normal);
+	text-transform: uppercase;
+}
+
+.ghc-section-header--center .ghc-eyebrow {
+	justify-content: center;
+}
+
+/* Short gold rule as a lead-in. Purely decorative, hence aria-hidden markup. */
+.ghc-eyebrow::before {
+	content: '';
+	inline-size: var(--ghc-space-md);
+	block-size: 2px;
+	flex: none;
+	background-color: var(--ghc-color-accent-decorative);
+}
+
+.ghc-section-header--center .ghc-eyebrow::after {
+	content: '';
+	inline-size: var(--ghc-space-md);
+	block-size: 2px;
+	flex: none;
+	background-color: var(--ghc-color-accent-decorative);
+}
+
+/* --------------------------------------------------------------------------
+   Heading and lede
+   -------------------------------------------------------------------------- */
+
+.ghc-section-header__title {
+	margin-block-end: 0;
+}
+
+.ghc-section-header__lede {
+	margin-block-start: var(--ghc-space-sm);
+	margin-block-end: 0;
+	color: var(--ghc-color-text);
+	font-size: var(--ghc-text-lg);
+	line-height: var(--ghc-leading-normal);
+	text-wrap: pretty;
+}
+
+.ghc-section-header--center .ghc-section-header__lede {
+	margin-inline: auto;
+}

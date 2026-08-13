@@ -1,0 +1,111 @@
+/**
+ * Quote -- the differentiator statement and testimonials.
+ *
+ * Deliberately restrained. The client's approved differentiator statement is
+ * long, and long copy set in a decorative treatment becomes unreadable. The
+ * display face and a gold mark carry the emphasis; the text stays at a
+ * comfortable measure and a generous line height.
+ */
+
+.ghc-quote {
+	position: relative;
+	max-inline-size: var(--ghc-measure);
+	margin: 0;
+}
+
+.ghc-quote__mark {
+	display: block;
+	margin-block-end: var(--ghc-space-xs);
+	color: var(--ghc-color-accent-decorative);
+}
+
+.ghc-quote__mark .ghc-icon {
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+}
+
+.ghc-quote__text {
+	margin-block: 0;
+	color: var(--ghc-color-heading);
+	font-family: var(--ghc-font-heading);
+	font-size: var(--ghc-text-lg);
+	font-weight: var(--ghc-weight-medium);
+	line-height: var(--ghc-leading-snug);
+	text-wrap: pretty;
+}
+
+.ghc-quote__text > p {
+	margin-block: 0;
+}
+
+.ghc-quote__text > p + p {
+	margin-block-start: var(--ghc-space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Attribution
+   --------------------------------------------------------------------------
+   Only ever a real, consented name. The brief forbids placeholder names and
+   invented testimonials outright -- if there is no name, there is no quote to
+   publish.
+   -------------------------------------------------------------------------- */
+
+.ghc-quote__cite {
+	display: block;
+	margin-block-start: var(--ghc-space-md);
+	color: var(--ghc-color-text-muted);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-sm);
+	font-style: normal;
+	font-weight: var(--ghc-weight-semibold);
+}
+
+.ghc-quote__role {
+	display: block;
+	font-weight: var(--ghc-weight-regular);
+}
+
+/* --------------------------------------------------------------------------
+   Variants
+   -------------------------------------------------------------------------- */
+
+/* The differentiator statement on Home and About. */
+.ghc-quote--feature {
+	max-inline-size: 52rem;
+	margin-inline: auto;
+	text-align: center;
+}
+
+.ghc-quote--feature .ghc-quote__mark {
+	margin-inline: auto;
+}
+
+.ghc-quote--feature .ghc-quote__text {
+	font-size: var(--ghc-text-xl);
+	line-height: var(--ghc-leading-normal);
+}
+
+/* Testimonial card treatment. */
+.ghc-quote--card {
+	padding: var(--ghc-space-lg);
+	background-color: var(--ghc-color-bg-raised);
+	border: 1px solid var(--ghc-color-border);
+	border-radius: var(--ghc-radius-lg);
+	box-shadow: var(--ghc-shadow-sm);
+}
+
+.ghc-quote--card .ghc-quote__text {
+	font-size: var(--ghc-text-md);
+	font-weight: var(--ghc-weight-regular);
+	line-height: var(--ghc-leading-normal);
+}
+
+/* Left gold rule, for a quote sitting inline within a text column. */
+.ghc-quote--rule {
+	padding-inline-start: var(--ghc-space-md);
+	border-inline-start: 3px solid var(--ghc-color-accent-decorative);
+}
+
+.ghc-quote--rule .ghc-quote__mark {
+	display: none;
+}

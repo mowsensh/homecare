@@ -1,0 +1,38 @@
+# The repository root is also the WordPress root, so the safest policy is to
+# ignore everything and opt our own work back in. WordPress core, uploads, the
+# database and wp-config.php are environment, not source.
+
+/*
+!/.gitignore
+!/CLAUDE.md
+!/README.md
+
+!/.claude/
+!/docs/
+!/tools/
+
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/great-homecare/
+
+# Credentials and debug output never belong in the repository.
+.admin-credentials
+wp-content/debug.log
+
+# Screenshots from browser automation.
+.playwright-mcp/
+*.png
+!/wp-content/themes/great-homecare/screenshot.png
+!/wp-content/themes/great-homecare/assets/img/*.png
+
+# Generated. The concatenated build is derived from the component stylesheets,
+# and git does not preserve mtimes -- which is exactly what the enqueue
+# freshness check compares. A committed build would look stale on every clone.
+/wp-content/themes/great-homecare/assets/css/main.min.css
+
+# OS and editor noise.
+.DS_Store
+Thumbs.db
+*.swp

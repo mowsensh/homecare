@@ -1,0 +1,240 @@
+/**
+ * Form field.
+ *
+ * Forms are not wired up until phase two, but the styling is part of the design
+ * system now so the contact and careers forms cannot arrive looking like
+ * whatever their plugin ships by default.
+ *
+ * Accessibility notes that are not negotiable:
+ * - Labels are real <label for> elements, always visible. Placeholder-as-label
+ *   disappears the moment someone types and is unusable for the audience here.
+ * - Required state is conveyed by the `required` attribute, not only by the
+ *   asterisk -- the asterisk is a visual echo of the attribute.
+ * - Errors are announced through aria-describedby and shown with an icon and
+ *   text, never colour alone.
+ * - Field borders use --ghc-color-border-control, which is 3.6:1 against the
+ *   page. A hairline the same weight as a decorative divider is not a legal
+ *   control boundary.
+ */
+
+.ghc-field {
+	display: grid;
+	gap: var(--ghc-space-3xs);
+}
+
+.ghc-field__label {
+	color: var(--ghc-color-heading);
+	font-weight: var(--ghc-weight-semibold);
+	line-height: var(--ghc-leading-normal);
+}
+
+.ghc-field__required {
+	color: var(--ghc-color-accent);
+	font-weight: var(--ghc-weight-bold);
+}
+
+.ghc-field__help {
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+	line-height: var(--ghc-leading-normal);
+}
+
+/* --------------------------------------------------------------------------
+   Controls
+   -------------------------------------------------------------------------- */
+
+.ghc-field__control,
+.ghc-field input:not([type='checkbox']):not([type='radio']),
+.ghc-field select,
+.ghc-field textarea {
+	inline-size: 100%;
+	min-block-size: var(--ghc-tap-min);
+	padding: var(--ghc-space-2xs) var(--ghc-space-sm);
+	background-color: var(--ghc-color-bg-raised);
+	border: 1px solid var(--ghc-color-border-control);
+	border-radius: var(--ghc-radius-md);
+	color: var(--ghc-color-text);
+	font-family: var(--ghc-font-body);
+	font-size: var(--ghc-text-base);
+	line-height: var(--ghc-leading-normal);
+	transition:
+		border-color var(--ghc-duration-fast) var(--ghc-ease),
+		box-shadow var(--ghc-duration-fast) var(--ghc-ease);
+}
+
+.ghc-field textarea {
+	min-block-size: 9rem;
+	padding-block: var(--ghc-space-xs);
+}
+
+.ghc-field :is(input, select, textarea):hover {
+	border-color: var(--ghc-color-heading);
+}
+
+/*
+ * :focus rather than :focus-visible on inputs -- a text field that gives no
+ * feedback when clicked into reads as broken, even to a mouse user.
+ */
+.ghc-field :is(input, select, textarea):focus {
+	outline: var(--ghc-focus-width) solid var(--ghc-color-focus);
+	outline-offset: var(--ghc-focus-offset);
+	border-color: var(--ghc-color-heading);
+}
+
+.ghc-field ::placeholder {
+	color: var(--ghc-color-text-muted);
+	opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Select
+   --------------------------------------------------------------------------
+   The native arrow varies wildly between engines, so we supply our own.
+
+   It is drawn with mask-image rather than background-image because a colour
+   inside a data URI is a literal -- it cannot read a custom property, so a
+   background-image arrow stays navy on a navy band where the text has gone
+   cream. Masking paints --ghc-color-heading through the shape instead, so the
+   arrow follows the surface like everything else.
+
+   The black in the mask URI is alpha, not a design colour: mask-image uses the
+   luminance/alpha of the image, so any opaque value works.
+   -------------------------------------------------------------------------- */
+
+.ghc-field select {
+	appearance: none;
+	padding-inline-end: var(--ghc-space-xl);
+}
+
+.ghc-field__select {
+	position: relative;
+	display: block;
+}
+
+.ghc-field__select::after {
+	content: '';
+	position: absolute;
+	inset-inline-end: var(--ghc-space-sm);
+	inset-block-start: 50%;
+	inline-size: 1.25rem;
+	block-size: 1.25rem;
+	translate: 0 -50%;
+	pointer-events: none;
+	background-color: var(--ghc-color-heading);
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.5 6 6 6-6'/%3E%3C/svg%3E");
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	mask-position: center;
+}
+
+/* --------------------------------------------------------------------------
+   Choice controls
+   --------------------------------------------------------------------------
+   The 44px target belongs to the whole label row, not the 16px box -- so the
+   label is the flex container and carries the min height.
+   -------------------------------------------------------------------------- */
+
+.ghc-field__choice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ghc-space-2xs);
+	min-block-size: var(--ghc-tap-min);
+	padding-block: var(--ghc-space-3xs);
+	cursor: pointer;
+	font-weight: var(--ghc-weight-regular);
+}
+
+.ghc-field__choice input {
+	flex: none;
+	inline-size: 1.375rem;
+	block-size: 1.375rem;
+	margin-block-start: 0.2em;
+	accent-color: var(--ghc-navy-800);
+}
+
+/* --------------------------------------------------------------------------
+   File upload
+   --------------------------------------------------------------------------
+   Used by the careers CV upload. The accept list is set in markup; the server
+   must validate it again -- accept is a convenience, not a control.
+   -------------------------------------------------------------------------- */
+
+.ghc-field input[type='file'] {
+	padding: var(--ghc-space-2xs);
+	cursor: pointer;
+}
+
+.ghc-field input[type='file']::file-selector-button {
+	min-block-size: 2.25rem;
+	margin-inline-end: var(--ghc-space-sm);
+	padding-inline: var(--ghc-space-md);
+	background-color: var(--ghc-navy-800);
+	border: 0;
+	border-radius: var(--ghc-radius-sm);
+	color: var(--ghc-cream-50);
+	cursor: pointer;
+	font-family: var(--ghc-font-body);
+	font-weight: var(--ghc-weight-semibold);
+}
+
+/* --------------------------------------------------------------------------
+   Error state
+   -------------------------------------------------------------------------- */
+
+.ghc-field--error :is(input, select, textarea) {
+	border-color: var(--ghc-color-error);
+
+	/* Doubles the border weight without shifting layout. */
+	box-shadow: inset 0 0 0 1px var(--ghc-color-error);
+}
+
+.ghc-field__error {
+	display: flex;
+	align-items: center;
+	gap: var(--ghc-space-3xs);
+	color: var(--ghc-color-error);
+	font-size: var(--ghc-text-sm);
+	font-weight: var(--ghc-weight-semibold);
+}
+
+.ghc-field__error .ghc-icon {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Honeypot
+   --------------------------------------------------------------------------
+   Spam trap. display:none deliberately -- unlike .ghc-sr-only this SHOULD be
+   hidden from assistive technology too, since a screen reader user filling it
+   in would have their genuine submission rejected. tabindex="-1" and
+   autocomplete="off" belong on the input in markup.
+   -------------------------------------------------------------------------- */
+
+.ghc-field--honeypot {
+	display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Form layout
+   -------------------------------------------------------------------------- */
+
+.ghc-form {
+	display: grid;
+	gap: var(--ghc-space-md);
+	max-inline-size: 40rem;
+}
+
+@media (min-width: 40rem) {
+
+	.ghc-form__row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--ghc-space-md);
+	}
+}
+
+.ghc-form__actions {
+	margin-block-start: var(--ghc-space-2xs);
+}

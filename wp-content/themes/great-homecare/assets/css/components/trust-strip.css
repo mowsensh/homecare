@@ -1,0 +1,84 @@
+/**
+ * Trust strip.
+ *
+ * Four short proof points, usually sitting directly under the hero. For a
+ * family choosing who to let into a relative's home, this band is doing more
+ * work than any other on the page, so it stays plain: an icon, a few words,
+ * no decoration competing with it.
+ *
+ * Only claims from ghc_brand( 'trust_points' ) belong here. The brief forbids
+ * inventing certifications or guarantees, and this is the most tempting place
+ * on the site to do it.
+ */
+
+.ghc-trust-strip {
+	display: grid;
+	gap: var(--ghc-space-md) var(--ghc-space-lg);
+	grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ghc-trust-strip__item {
+	display: flex;
+	align-items: center;
+	gap: var(--ghc-space-sm);
+}
+
+.ghc-trust-strip__icon {
+	display: grid;
+	place-items: center;
+	flex: none;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	border-radius: var(--ghc-radius-pill);
+	background-color: var(--ghc-gold-200);
+	color: var(--ghc-navy-800);
+}
+
+.ghc-surface-inverse .ghc-trust-strip__icon {
+	background-color: color-mix(in srgb, var(--ghc-cream-50) 12%, transparent);
+	color: var(--ghc-gold-500);
+}
+
+.ghc-trust-strip__icon .ghc-icon {
+	inline-size: 1.375rem;
+	block-size: 1.375rem;
+}
+
+.ghc-trust-strip__label {
+	font-weight: var(--ghc-weight-semibold);
+	line-height: var(--ghc-leading-normal);
+	text-wrap: balance;
+}
+
+/*
+ * Centred variant, for when the strip is the only thing in its band.
+ */
+.ghc-trust-strip--center .ghc-trust-strip__item {
+	flex-direction: column;
+	text-align: center;
+}
+
+/*
+ * Divided variant. Rules sit between columns only, and disappear once the grid
+ * has wrapped to a single column -- a vertical rule above a stacked item is
+ * just a stray mark.
+ */
+@media (min-width: 62rem) {
+
+	/*
+	 * Not --ghc-color-border: that token is cream-200, which against the soft
+	 * cream band this strip usually sits on is 1.2:1 and effectively invisible.
+	 * A translucent navy reads as a divider on every light surface.
+	 */
+	.ghc-trust-strip--divided .ghc-trust-strip__item + .ghc-trust-strip__item {
+		border-inline-start: 1px solid color-mix(in srgb, var(--ghc-navy-800) 14%, transparent);
+		padding-inline-start: var(--ghc-space-lg);
+	}
+
+	.ghc-surface-inverse .ghc-trust-strip--divided .ghc-trust-strip__item + .ghc-trust-strip__item {
+		border-inline-start-color: color-mix(in srgb, var(--ghc-cream-50) 20%, transparent);
+	}
+}

@@ -1,0 +1,151 @@
+/**
+ * Hero.
+ *
+ * Two variants: the home hero, which pairs a headline with imagery, and the
+ * inner-page hero, which is a compact title band.
+ *
+ * The home hero holds the LCP element on the most-visited page, so it stays
+ * cheap: a CSS gradient background, no overlay video, no carousel, and the
+ * figure sized by aspect-ratio so nothing reflows as it loads.
+ */
+
+.ghc-hero {
+	position: relative;
+	overflow: hidden;
+	padding-block: var(--ghc-section-y-lg);
+	background-color: var(--ghc-cream-50);
+	background-image:
+		radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--ghc-gold-500) 16%, transparent), transparent 55%),
+		radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--ghc-navy-800) 5%, transparent), transparent 50%);
+}
+
+.ghc-hero__inner {
+	display: grid;
+	gap: var(--ghc-space-xl);
+	align-items: center;
+}
+
+@media (min-width: 62rem) {
+
+	.ghc-hero__inner {
+		grid-template-columns: 1.05fr 1fr;
+		gap: var(--ghc-space-2xl);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Copy
+   -------------------------------------------------------------------------- */
+
+.ghc-hero__body {
+	max-inline-size: 34rem;
+}
+
+/*
+ * The tagline is a registered mark and leads the hero, per the brief. It is
+ * rendered as a <p> rather than as part of the H1 so the heading stays a
+ * single clean sentence for search engines and screen readers.
+ */
+.ghc-hero__tagline {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ghc-space-2xs);
+	margin-block: 0 var(--ghc-space-sm);
+	color: var(--ghc-gold-700);
+	font-family: var(--ghc-font-heading);
+	font-size: var(--ghc-text-md);
+	font-weight: var(--ghc-weight-semibold);
+	line-height: var(--ghc-leading-normal);
+}
+
+.ghc-hero__tagline::before {
+	content: '';
+	inline-size: var(--ghc-space-lg);
+	block-size: 2px;
+	flex: none;
+	background-color: var(--ghc-gold-500);
+}
+
+.ghc-hero__title {
+	margin-block: 0;
+	font-size: var(--ghc-text-5xl);
+	line-height: var(--ghc-leading-tight);
+	letter-spacing: var(--ghc-tracking-tight);
+	text-wrap: balance;
+}
+
+.ghc-hero__lede {
+	margin-block: var(--ghc-space-md) 0;
+	max-inline-size: 46ch;
+	font-size: var(--ghc-text-lg);
+	line-height: var(--ghc-leading-normal);
+	text-wrap: pretty;
+}
+
+.ghc-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ghc-space-sm) var(--ghc-space-md);
+	margin-block-start: var(--ghc-space-xl);
+}
+
+.ghc-hero__note {
+	margin-block: var(--ghc-space-md) 0;
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Media
+   -------------------------------------------------------------------------- */
+
+.ghc-hero__media {
+	position: relative;
+}
+
+@media (min-width: 62rem) {
+
+	/*
+	 * Soft gold panel offset behind the figure. Purely decorative, and drawn
+	 * only where there is room for it -- on a phone it would just crowd the
+	 * image.
+	 */
+	.ghc-hero__media::before {
+		content: '';
+		position: absolute;
+		inset-block: 8% -6%;
+		inset-inline: 10% -6%;
+		z-index: 0;
+		background-color: var(--ghc-gold-200);
+		border-radius: var(--ghc-radius-xl);
+	}
+
+	.ghc-hero__media .ghc-figure {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Inner page hero
+   --------------------------------------------------------------------------
+   Compact band for pages below Home. Same gradient so the pages read as one
+   site, less vertical weight so the content starts sooner.
+   -------------------------------------------------------------------------- */
+
+.ghc-hero--page {
+	padding-block: var(--ghc-section-y);
+}
+
+.ghc-hero--page .ghc-hero__inner {
+	grid-template-columns: 1fr;
+}
+
+.ghc-hero--page .ghc-hero__body {
+	max-inline-size: var(--ghc-measure);
+}
+
+.ghc-hero--page .ghc-hero__title {
+	font-size: var(--ghc-text-4xl);
+}

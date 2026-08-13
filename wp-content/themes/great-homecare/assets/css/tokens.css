@@ -1,0 +1,375 @@
+/**
+ * Design tokens -- the single source of truth for the Great Homecare Services
+ * visual language.
+ *
+ * THE ONE RULE: components reference SEMANTIC tokens (--ghc-color-text,
+ * --ghc-color-accent), never PRIMITIVES (--ghc-navy-800) and never raw hex.
+ * That indirection is what makes surfaces work: a navy band re-maps the
+ * semantic layer once, and every component inside it inverts correctly without
+ * needing an inverse variant of its own.
+ *
+ * Contrast is not a matter of taste here. The audience includes seniors and
+ * low-vision users, so every foreground/background pairing this file permits is
+ * asserted in tools/check-contrast.mjs. Run `node tools/check-contrast.mjs`
+ * after changing any colour. If it fails, the colour is wrong -- not the test.
+ */
+
+/* ==========================================================================
+   Fonts
+   ==========================================================================
+   Both families are variable fonts covering weights 400-700 in a single file,
+   self-hosted so no request ever leaves for a third party. latin-ext is split
+   out by unicode-range: most visitors never download it.
+
+   font-display: swap shows real text immediately in a fallback face rather
+   than holding a blank space. For an audience that may already struggle to
+   read, invisible text is the worse failure.
+   ========================================================================== */
+
+@font-face {
+	font-family: 'Fraunces';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/fraunces-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+		U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Fraunces';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/fraunces-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+		U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+		U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Nunito Sans';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/nunito-sans-latin.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+		U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Nunito Sans';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/nunito-sans-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+		U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+		U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+
+:root {
+
+	/* ======================================================================
+	   Colour primitives
+	   ======================================================================
+	   Do not reference these from a component. They exist so the semantic
+	   layer below has something to point at.
+
+	   Ratios in comments are against cream-50 unless stated.
+	   ====================================================================== */
+
+	--ghc-navy-900: #0a1f38;  /* deepest -- footer, strongest bands           */
+	--ghc-navy-800: #0f2a47;  /* PRIMARY -- headings, nav, bands  14.08:1     */
+	--ghc-navy-700: #1b3d63;  /* links, hover states              10.72:1     */
+	--ghc-navy-600: #2c5480;  /* muted text on light               7.56:1     */
+	--ghc-navy-100: #e3eaf2;  /* muted text ON NAVY               12.01:1 v800 */
+
+	--ghc-gold-700: #805f13;  /* the ONLY gold legal as text       5.70:1     */
+	--ghc-gold-500: #c9a227;  /* accent: buttons, dividers  DECORATIVE on light */
+	--ghc-gold-200: #f0e2b8;  /* soft gold wash, backgrounds only            */
+
+	--ghc-cream-50: #fdfbf6;  /* page background                              */
+	--ghc-cream-100: #f8f2e7; /* alternating soft sections                    */
+	--ghc-cream-200: #efe6d6; /* decorative hairlines           1.20:1        */
+
+	--ghc-warm-500: #8c8378;  /* form field borders             3.60:1        */
+	--ghc-ink: #2e2a25;       /* body copy, warm not pure black 13.78:1       */
+	--ghc-white: #ffffff;
+
+	/*
+	 * Status. Muted and warm rather than the usual saturated signal colours --
+	 * a bright alert red beside cream and gold looks like an error in the
+	 * design, not an error in the form. Both clear AA on cream and cream-soft.
+	 */
+	--ghc-success-600: #2f6b45; /* 6.14:1 */
+	--ghc-error-600: #b3261e;   /* 6.32:1 */
+
+	/*
+	 * THE GOLD TRAP, stated once so nobody rediscovers it the hard way:
+	 * gold-500 on cream-50 is 2.34:1. It fails AA text (4.5:1) AND non-text
+	 * UI (3:1). On light surfaces gold-500 is decoration only -- a filled
+	 * button background, a thick divider, a wash. The moment gold has to
+	 * *carry meaning* on light (icon, text, focus ring, a border that
+	 * delineates a control), use gold-700.
+	 *
+	 * On navy the situation reverses: gold-500 on navy-800 is 6.02:1 and is
+	 * the correct accent there.
+	 *
+	 * This also satisfies the brief's "gold must not be used for long body
+	 * text" -- but the real constraint is broader than body text.
+	 */
+
+	/* ======================================================================
+	   Semantic colour -- the default (light) surface
+	   ======================================================================
+	   THIS is what components reference. Surfaces below re-map these.
+	   ====================================================================== */
+
+	--ghc-color-bg: var(--ghc-cream-50);
+	--ghc-color-bg-raised: var(--ghc-white);
+	--ghc-color-text: var(--ghc-ink);
+	--ghc-color-text-muted: var(--ghc-navy-600);
+	--ghc-color-heading: var(--ghc-navy-800);
+	--ghc-color-link: var(--ghc-navy-700);
+	--ghc-color-link-hover: var(--ghc-navy-800);
+
+	/* Accent that may carry meaning (icons, emphasis, small marks). */
+	--ghc-color-accent: var(--ghc-gold-700);
+	/* Accent used as a filled surface or pure decoration. */
+	--ghc-color-accent-decorative: var(--ghc-gold-500);
+	/* Text that sits ON accent-decorative. */
+	--ghc-color-on-accent: var(--ghc-navy-800);
+
+	--ghc-color-border: var(--ghc-cream-200);        /* decorative hairlines  */
+	--ghc-color-border-control: var(--ghc-warm-500); /* inputs -- must be 3:1 */
+	--ghc-color-focus: var(--ghc-navy-800);
+
+	--ghc-color-success: var(--ghc-success-600);
+	--ghc-color-error: var(--ghc-error-600);
+
+	/* ======================================================================
+	   Typography
+	   ====================================================================== */
+
+	--ghc-font-heading: 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+	--ghc-font-body: 'Nunito Sans', ui-sans-serif, system-ui, -apple-system,
+		'Segoe UI', Roboto, Arial, sans-serif;
+
+	/*
+	 * Fluid scale. Body resolves 16px on a 360px phone and 18px from roughly
+	 * 1200px up, which is the brief's requirement stated as a formula rather
+	 * than a pair of breakpoint overrides.
+	 */
+	--ghc-text-2xs: 0.75rem;                                     /* 12    */
+	--ghc-text-xs: 0.8125rem;                                    /* 13    */
+	--ghc-text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem); /* 14-15 */
+	--ghc-text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);     /* 16-18 */
+	--ghc-text-md: clamp(1.125rem, 1.07rem + 0.27vw, 1.25rem);   /* 18-20 */
+	--ghc-text-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);      /* 20-24 */
+	--ghc-text-xl: clamp(1.375rem, 1.2rem + 0.88vw, 1.75rem);    /* 22-28 */
+	--ghc-text-2xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);       /* 24-32 */
+	--ghc-text-3xl: clamp(1.75rem, 1.35rem + 2vw, 2.5rem);       /* 28-40 */
+	--ghc-text-4xl: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);        /* 32-52 */
+	--ghc-text-5xl: clamp(2.25rem, 1.6rem + 3.25vw, 4rem);       /* 36-64 */
+
+	/*
+	 * Weight floor is 400. The brief forbids thin and light weights for body
+	 * copy, and at 16px on a phone a 300 weight is genuinely hard to read.
+	 * There is deliberately no --ghc-weight-light token to reach for.
+	 */
+	--ghc-weight-regular: 400;
+	--ghc-weight-medium: 500;
+	--ghc-weight-semibold: 600;
+	--ghc-weight-bold: 700;
+
+	--ghc-leading-none: 1;
+	--ghc-leading-tight: 1.15;   /* display headings                        */
+	--ghc-leading-snug: 1.3;     /* headings                                */
+	--ghc-leading-normal: 1.5;   /* UI, buttons, short strings              */
+	--ghc-leading-relaxed: 1.7;  /* body -- the brief asks for generous      */
+
+	--ghc-tracking-tight: -0.02em;
+	--ghc-tracking-normal: 0;
+	--ghc-tracking-wide: 0.08em; /* eyebrows and small caps only            */
+
+	/* Line length caps. Beyond ~75 characters the eye loses its place. */
+	--ghc-measure: 65ch;
+	--ghc-measure-narrow: 55ch;
+
+	/* ======================================================================
+	   Space and layout
+	   ====================================================================== */
+
+	--ghc-space-3xs: 0.25rem;  /*  4 */
+	--ghc-space-2xs: 0.5rem;   /*  8 */
+	--ghc-space-xs: 0.75rem;   /* 12 */
+	--ghc-space-sm: 1rem;      /* 16 */
+	--ghc-space-md: 1.5rem;    /* 24 */
+	--ghc-space-lg: 2rem;      /* 32 */
+	--ghc-space-xl: 3rem;      /* 48 */
+	--ghc-space-2xl: 4rem;     /* 64 */
+	--ghc-space-3xl: 6rem;     /* 96 */
+
+	/*
+	 * Vertical rhythm between page bands. The client called the old site
+	 * "crowded" and "messy", so section padding is deliberately generous and
+	 * lives in exactly one token -- sections must never set their own.
+	 */
+	--ghc-section-y: clamp(3rem, 7vw, 6rem);
+	--ghc-section-y-lg: clamp(4rem, 9vw, 8rem);
+
+	--ghc-gutter: clamp(1.25rem, 4vw, 2rem);
+
+	/*
+	 * 1344px, giving 1280px of content inside the gutters. Sized to the header,
+	 * which is the widest single row on the site: logo (234) + seven nav items
+	 * (~600) + the call-to-action (~215) + gaps needs roughly 1100-1250px. At
+	 * the previous 1200px the nav broke onto two rows and the button wrapped.
+	 *
+	 * Readability is unaffected: prose, section ledes and hero copy are all
+	 * capped by --ghc-measure rather than by the container.
+	 */
+	--ghc-container: 84rem;         /* 1344 -- standard content width */
+	--ghc-container-wide: 94rem;    /* 1504 -- full-bleed-ish bands   */
+	--ghc-container-narrow: 45rem;  /*  720 -- prose and legal pages  */
+
+	/* ======================================================================
+	   Shape, depth, motion
+	   ====================================================================== */
+
+	--ghc-radius-sm: 0.375rem;
+	--ghc-radius-md: 0.625rem;
+	--ghc-radius-lg: 1rem;
+	--ghc-radius-xl: 1.5rem;
+	--ghc-radius-pill: 100vmax;
+
+	/*
+	 * Shadows are tinted with the navy rather than neutral grey. A grey
+	 * shadow over a cream page reads as dirt; a navy-tinted one reads as
+	 * depth and keeps the palette coherent.
+	 */
+	--ghc-shadow-sm: 0 1px 2px color-mix(in srgb, var(--ghc-navy-800) 6%, transparent);
+	--ghc-shadow-md: 0 1px 2px color-mix(in srgb, var(--ghc-navy-800) 5%, transparent), 0 8px 20px color-mix(in srgb, var(--ghc-navy-800) 7%, transparent);
+	--ghc-shadow-lg: 0 2px 4px color-mix(in srgb, var(--ghc-navy-800) 5%, transparent), 0 16px 40px color-mix(in srgb, var(--ghc-navy-800) 10%, transparent);
+
+	--ghc-duration-fast: 150ms;
+	--ghc-duration-base: 250ms;
+	--ghc-duration-slow: 400ms;
+	--ghc-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+	--ghc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	/* ======================================================================
+	   Interaction targets
+	   ======================================================================
+	   44px is the brief's minimum tap target and a WCAG 2.2 AA requirement.
+	   Every interactive component must honour --ghc-tap-min.
+	   ====================================================================== */
+
+	--ghc-tap-min: 44px;
+	--ghc-focus-width: 3px;
+	--ghc-focus-offset: 2px;
+
+	--ghc-z-base: 1;
+	--ghc-z-header: 100;
+	--ghc-z-menu: 200;
+	--ghc-z-skip: 300;
+}
+
+/* ==========================================================================
+   Surfaces
+   ==========================================================================
+   A surface re-maps the semantic layer. Put one of these classes on a section
+   and every component inside it adapts -- there is no .ghc-card--inverse and
+   there should never need to be.
+
+   Adding a component means checking it against all three surfaces in the
+   styleguide, not writing three variants of it.
+   ========================================================================== */
+
+.ghc-surface-page {
+	--ghc-color-bg: var(--ghc-cream-50);
+	--ghc-color-bg-raised: var(--ghc-white);
+	--ghc-color-border: var(--ghc-cream-200);
+}
+
+.ghc-surface-soft {
+	--ghc-color-bg: var(--ghc-cream-100);
+	--ghc-color-bg-raised: var(--ghc-cream-50);
+	--ghc-color-border: var(--ghc-cream-200);
+}
+
+.ghc-surface-inverse {
+	--ghc-color-bg: var(--ghc-navy-800);
+	--ghc-color-bg-raised: var(--ghc-navy-700);
+	--ghc-color-text: var(--ghc-cream-50);
+	--ghc-color-text-muted: var(--ghc-navy-100);
+	--ghc-color-heading: var(--ghc-cream-50);
+	--ghc-color-link: var(--ghc-gold-500);
+	--ghc-color-link-hover: var(--ghc-gold-200);
+
+	/*
+	 * The inversion that matters: on navy, gold-500 clears AA at 6.02:1, so
+	 * the decorative-only restriction lifts and gold becomes the working
+	 * accent. The focus ring flips to gold for the same reason -- a navy ring
+	 * on a navy band would be invisible.
+	 */
+	--ghc-color-accent: var(--ghc-gold-500);
+	--ghc-color-accent-decorative: var(--ghc-gold-500);
+	--ghc-color-on-accent: var(--ghc-navy-800);
+	--ghc-color-border: color-mix(in srgb, var(--ghc-cream-50) 18%, transparent);
+	--ghc-color-border-control: color-mix(in srgb, var(--ghc-cream-50) 45%, transparent);
+	--ghc-color-focus: var(--ghc-gold-500);
+
+	background-color: var(--ghc-color-bg);
+	color: var(--ghc-color-text);
+}
+
+.ghc-surface-page,
+.ghc-surface-soft {
+	background-color: var(--ghc-color-bg);
+	color: var(--ghc-color-text);
+}
+
+/* ==========================================================================
+   Reduced motion
+   ==========================================================================
+   Collapsed to near-zero rather than 0s: some browsers skip transitionend
+   entirely at 0s, which can strand JS that waits for it. 1ms behaves like
+   instant to a person and like a normal transition to code.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+	:root {
+		--ghc-duration-fast: 1ms;
+		--ghc-duration-base: 1ms;
+		--ghc-duration-slow: 1ms;
+	}
+}
+
+/* ==========================================================================
+   Breakpoints -- reference only
+   ==========================================================================
+   Custom properties cannot be used in media query conditions, so these live
+   here as documentation and are written literally in component stylesheets.
+   Use them; do not invent new ones.
+
+     30rem   480px   large phone -- logo tagline hides below this
+     40rem   640px   phablet -- fixed grids go 1 -> 2 columns
+     48rem   768px   tablet -- splits and form rows go side by side
+     64rem  1024px   laptop -- fixed grids go 2 -> 3 columns
+     72rem  1152px   primary nav goes inline; below this it is the toggle
+     80rem  1280px   desktop -- type scale has reached its ceiling
+
+   The 72rem nav breakpoint is measured rather than chosen. See the note in
+   components/site-header.css before moving it: the header row is the widest
+   single line on the site and has roughly 44px of slack at seven menu items.
+
+   The brief requires 360px to 1920px. 360 is covered by the mobile-first
+   base (no query), 1920 by the container max-widths above.
+   ========================================================================== */

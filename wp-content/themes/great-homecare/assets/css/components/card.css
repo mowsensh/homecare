@@ -1,0 +1,125 @@
+/**
+ * Card -- the base surface used by service cards, post cards and any other
+ * bordered block.
+ *
+ * Cards in a grid must line up regardless of how much text each holds, which
+ * is why the body flexes and the footer is pushed down rather than each card
+ * being sized to its content.
+ */
+
+.ghc-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--ghc-space-sm);
+	padding: var(--ghc-space-lg);
+	background-color: var(--ghc-color-bg-raised);
+	border: 1px solid var(--ghc-color-border);
+	border-radius: var(--ghc-radius-lg);
+	box-shadow: var(--ghc-shadow-sm);
+	transition:
+		box-shadow var(--ghc-duration-base) var(--ghc-ease),
+		border-color var(--ghc-duration-base) var(--ghc-ease),
+		transform var(--ghc-duration-base) var(--ghc-ease);
+}
+
+/*
+ * Hover lift is deliberately small. The brief asks for calm and warm, not
+ * flashy -- a 2px rise reads as responsive, an 8px one reads as a web app.
+ */
+.ghc-card--interactive:hover {
+	border-color: var(--ghc-color-accent-decorative);
+	box-shadow: var(--ghc-shadow-md);
+	transform: translateY(-2px);
+}
+
+/*
+ * The card's link is stretched across the whole card, so the visible focus
+ * ring has to be drawn on the card rather than on the invisible link box.
+ */
+.ghc-card:has(.ghc-stretch-link:focus-visible) {
+	outline: var(--ghc-focus-width) solid var(--ghc-color-focus);
+	outline-offset: var(--ghc-focus-offset);
+}
+
+/* --------------------------------------------------------------------------
+   Parts
+   -------------------------------------------------------------------------- */
+
+.ghc-card__icon {
+	display: grid;
+	place-items: center;
+	inline-size: 3.25rem;
+	block-size: 3.25rem;
+	border-radius: var(--ghc-radius-pill);
+	background-color: var(--ghc-gold-200);
+	color: var(--ghc-navy-800);
+}
+
+.ghc-card__icon .ghc-icon {
+	inline-size: 1.625rem;
+	block-size: 1.625rem;
+}
+
+.ghc-surface-inverse .ghc-card__icon {
+	background-color: color-mix(in srgb, var(--ghc-cream-50) 12%, transparent);
+	color: var(--ghc-gold-500);
+}
+
+.ghc-card__title {
+	margin-block: 0;
+	font-size: var(--ghc-text-xl);
+}
+
+.ghc-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ghc-card__text {
+	flex: 1 1 auto;
+	margin-block: 0;
+	color: var(--ghc-color-text);
+}
+
+.ghc-card__footer {
+	margin-block-start: auto;
+	padding-block-start: var(--ghc-space-2xs);
+}
+
+.ghc-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ghc-space-2xs) var(--ghc-space-sm);
+	color: var(--ghc-color-text-muted);
+	font-size: var(--ghc-text-sm);
+}
+
+.ghc-card__media {
+	margin: calc(var(--ghc-space-lg) * -1) calc(var(--ghc-space-lg) * -1) 0;
+	border-end-start-radius: 0;
+	border-end-end-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Variants
+   -------------------------------------------------------------------------- */
+
+/* No border or shadow -- for cards on an already-tinted band. */
+.ghc-card--plain {
+	background-color: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	padding-inline: 0;
+}
+
+.ghc-card--compact {
+	padding: var(--ghc-space-md);
+	gap: var(--ghc-space-xs);
+}
+
+.ghc-card--center {
+	align-items: center;
+	text-align: center;
+}

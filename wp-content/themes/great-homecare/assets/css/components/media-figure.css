@@ -1,0 +1,137 @@
+/**
+ * Media figure.
+ *
+ * Holds a photograph at a fixed aspect ratio -- and, until the client supplies
+ * photography, holds an on-brand treatment at exactly the same ratio instead.
+ *
+ * The ratio is the point. Because the box is reserved by aspect-ratio rather
+ * than by the image's intrinsic size, swapping the treatment for a real photo
+ * later changes nothing about the layout and costs nothing in cumulative
+ * layout shift.
+ *
+ * The brief forbids placeholders, and this is not one: a grey "image here" box
+ * is an unfinished page, whereas a deliberate brand treatment is a designed
+ * one. It is still tracked as an outstanding client item.
+ */
+
+.ghc-figure {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--ghc-radius-lg);
+	background-color: var(--ghc-cream-100);
+}
+
+.ghc-figure[data-ratio='16x9'] {
+	aspect-ratio: 16 / 9;
+}
+
+.ghc-figure[data-ratio='4x3'] {
+	aspect-ratio: 4 / 3;
+}
+
+.ghc-figure[data-ratio='1x1'] {
+	aspect-ratio: 1 / 1;
+}
+
+.ghc-figure[data-ratio='portrait'] {
+	aspect-ratio: 4 / 5;
+}
+
+.ghc-figure img {
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.ghc-figure__caption {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	padding: var(--ghc-space-md) var(--ghc-space-sm) var(--ghc-space-sm);
+	background: linear-gradient(to top, color-mix(in srgb, var(--ghc-navy-900) 82%, transparent), transparent);
+	color: var(--ghc-cream-50);
+	font-size: var(--ghc-text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Brand treatment
+   --------------------------------------------------------------------------
+   A warm cream-to-gold wash with two soft navy arcs. Calm and domestic rather
+   than corporate: no hard edges, no grid, nothing that reads as clinical.
+
+   Entirely decorative -- the markup carries aria-hidden and no alt text,
+   because there is no information here to describe.
+   -------------------------------------------------------------------------- */
+
+.ghc-figure__treatment {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background-image:
+		radial-gradient(circle at 78% 20%, color-mix(in srgb, var(--ghc-gold-500) 38%, transparent), transparent 46%),
+		radial-gradient(circle at 12% 88%, color-mix(in srgb, var(--ghc-navy-800) 14%, transparent), transparent 52%),
+		linear-gradient(135deg, var(--ghc-cream-100) 0%, var(--ghc-gold-200) 100%);
+}
+
+/*
+ * Two concentric arcs, echoing the curve of the logo mark and reading as
+ * shelter -- something over and around. Sized in percentages so they scale
+ * with whatever ratio the figure is set to.
+ */
+.ghc-figure__treatment::before,
+.ghc-figure__treatment::after {
+	content: '';
+	position: absolute;
+	border: 2px solid color-mix(in srgb, var(--ghc-navy-800) 16%, transparent);
+	border-radius: 50%;
+}
+
+.ghc-figure__treatment::before {
+	inset: 14% 18%;
+}
+
+.ghc-figure__treatment::after {
+	inset: 28% 32%;
+	border-color: color-mix(in srgb, var(--ghc-navy-800) 10%, transparent);
+}
+
+/*
+ * On a navy band the wash would fight the background, so lighten the arcs and
+ * drop the cream so the figure reads as part of the band.
+ */
+.ghc-surface-inverse .ghc-figure__treatment {
+	background-image:
+		radial-gradient(circle at 78% 20%, color-mix(in srgb, var(--ghc-gold-500) 32%, transparent), transparent 46%),
+		linear-gradient(135deg, var(--ghc-navy-700) 0%, var(--ghc-navy-900) 100%);
+}
+
+.ghc-surface-inverse .ghc-figure__treatment::before,
+.ghc-surface-inverse .ghc-figure__treatment::after {
+	border-color: color-mix(in srgb, var(--ghc-cream-50) 16%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Modifiers
+   -------------------------------------------------------------------------- */
+
+.ghc-figure--soft {
+	border-radius: var(--ghc-radius-xl);
+}
+
+.ghc-figure--flat {
+	border-radius: 0;
+}
+
+/*
+ * Gold rule along the bottom edge, used on hero imagery to tie the figure back
+ * to the palette. Decorative, so gold-500 is legal here.
+ */
+.ghc-figure--accent::after {
+	content: '';
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	block-size: 4px;
+	background-color: var(--ghc-gold-500);
+}

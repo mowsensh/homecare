@@ -1,0 +1,76 @@
+/**
+ * Steps -- the "How it works" sequence.
+ *
+ * Numbers come from the markup rather than a CSS counter. A family reading
+ * "step 2 of 4" needs that in the accessibility tree, and a generated counter
+ * is decorative content that screen readers may skip entirely.
+ */
+
+.ghc-steps {
+	display: grid;
+	gap: var(--ghc-space-lg);
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.ghc-steps__item {
+	position: relative;
+}
+
+.ghc-steps__number {
+	display: grid;
+	place-items: center;
+	inline-size: 3rem;
+	block-size: 3rem;
+	margin-block-end: var(--ghc-space-sm);
+	border-radius: var(--ghc-radius-pill);
+	background-color: var(--ghc-navy-800);
+	color: var(--ghc-cream-50);
+	font-family: var(--ghc-font-heading);
+	font-size: var(--ghc-text-lg);
+	font-weight: var(--ghc-weight-bold);
+	line-height: 1;
+}
+
+.ghc-surface-inverse .ghc-steps__number {
+	background-color: var(--ghc-gold-500);
+	color: var(--ghc-navy-800);
+}
+
+.ghc-steps__title {
+	margin-block: 0 var(--ghc-space-2xs);
+	font-size: var(--ghc-text-xl);
+}
+
+.ghc-steps__text {
+	margin-block: 0;
+	color: var(--ghc-color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Connector
+   --------------------------------------------------------------------------
+   A hairline from each number to the next, drawn only from the width at which
+   the grid is guaranteed to be a single row. Below that the items stack and a
+   horizontal connector would point at nothing.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 64rem) {
+
+	.ghc-steps--connected .ghc-steps__item:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 1.5rem;
+		inset-inline-start: 3.5rem;
+		inline-size: calc(100% - 3.5rem + var(--ghc-space-lg));
+		block-size: 2px;
+		background-image: linear-gradient(
+			to right,
+			var(--ghc-color-border) 0 60%,
+			transparent 60% 100%
+		);
+		background-size: 10px 2px;
+	}
+}
